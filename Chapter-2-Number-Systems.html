@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encoding & Number Systems | Interactive Learning</title>
+<style>
+:root{--bg:#07111f;--card:#101d31;--card2:#142640;--accent:#38bdf8;--green:#34d399;--orange:#fb923c;--purple:#a78bfa;--text:#eaf4ff;--muted:#9fb3c8;--line:#29445f}
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#07111f,#0b1730 55%,#10172c);color:var(--text);line-height:1.5}
+header{padding:45px 20px;text-align:center;background:radial-gradient(circle at top,#173b67,#081220 65%);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,5vw,3.5rem);margin:0 0 10px}
+.subtitle{color:var(--muted);font-size:1.1rem}
+nav{position:sticky;top:0;z-index:10;background:#091525ee;backdrop-filter:blur(12px);padding:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav button{background:#13243b;color:var(--text);border:1px solid #29445f;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+nav button:hover{background:var(--accent);color:#062033;border-color:var(--accent)}
+main{max-width:1300px;margin:auto;padding:30px 18px 70px}
+.section{margin-bottom:48px;scroll-margin-top:80px}
+.section-title{font-size:1.8rem;margin-bottom:18px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #0004}
+.card h3{margin-top:0}
+.base{font-size:2rem;font-weight:800;color:var(--accent)}.digits{font-family:Consolas,monospace;background:#07111f;padding:10px;border-radius:8px;color:var(--green);margin:12px 0}
+.table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.table th,.table td{padding:12px;border:1px solid var(--line);text-align:center}
+.table th{background:#183150}
+.converter{background:linear-gradient(145deg,#0f2138,#132c49);border:1px solid var(--line);border-radius:20px;padding:25px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.controls .full{grid-column:1/-1}
+label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+select,input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #355577;background:#071322;color:white;font-size:1rem;font-family:Consolas,monospace}
+textarea{min-height:160px;resize:vertical}
+.convert-btn{padding:13px 20px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--green));font-weight:800;color:#062033;cursor:pointer;font-size:1rem}
+.convert-btn:hover{opacity:.9}
+.result-area{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:22px}
+.result{padding:18px;background:#07111f;border-radius:14px;border:1px solid var(--line);font-family:Consolas,monospace;white-space:pre-wrap;overflow:auto;min-height:200px}
+.explanation{padding:16px;background:#0a1626;border-radius:14px;border:1px solid var(--line);font-size:.9rem}
+.explanation h4{margin:0 0 10px;color:var(--accent)}
+.answer{font-size:1.3rem;font-weight:800;color:var(--green);word-break:break-all}
+.steps{margin-top:12px}
+.step{padding:13px;margin:10px 0;background:#102038;border-left:4px solid var(--accent);border-radius:8px;font-family:Consolas,monospace}
+.step-row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.op{font-weight:700;color:var(--orange)}
+.val{color:var(--accent)}
+.eq{color:var(--green)}
+.highlight{color:var(--orange);font-weight:700}
+.animate-row{opacity:0;transform:translateY(10px);transition:all .45s ease}
+.animate-row.show{opacity:1;transform:translateY(0)}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examples button{padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:#172b45;color:#fff;cursor:pointer;font-size:.85rem}
+.examples button:hover{background:#2a4465}
+.binary-chart{margin-top:15px;padding:18px;background:#0a1626;border-radius:14px;border:1px solid var(--line)}
+.chart-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;text-align:center}
+.chart-row span{padding:9px 10px;background:#132944;border-radius:6px;font-family:Consolas,monospace;font-size:1rem;min-width:50px}
+.pv-controls{display:flex;gap:12px;align-items:end;margin-bottom:12px}
+.pv-controls label{flex:1}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:900px){.result-area{grid-template-columns:1fr}.controls{grid-template-columns:1fr}}
+@media(max-width:750px){.controls{grid-template-columns:1fr}.table{font-size:.8rem}.table th,.table td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🔢 Encoding & Number Systems</h1>
+<div class="subtitle">Learn • Visualize • Convert • Practice</div>
+</header>
+
+<nav>
+<button onclick="go('systems')">Number Systems</button>
+<button onclick="go('comparison')">Compare</button>
+<button onclick="go('converter')">Interactive Converter</button>
+<button onclick="go('binary')">Binary Visualizer</button>
+</nav>
+
+<main>
+<section id="systems" class="section">
+<h2 class="section-title">1. The Four Important Number Systems</h2>
+<div class="grid">
+<div class="card"><div class="base">BASE 10</div><h3>Decimal Number System</h3><p>The number system used in everyday life. Each digit position represents a power of 10.</p><div class="digits">Digits: 0 1 2 3 4 5 6 7 8 9</div><p><b>Example:</b> 538₁₀ = 5×10² + 3×10¹ + 8×10⁰</p></div>
+<div class="card"><div class="base" style="color:#34d399">BASE 2</div><h3>Binary Number System</h3><p>The fundamental language used by computers. Each position holds a power of 2.</p><div class="digits">Digits: 0 1</div><p><b>Example:</b> 101101₂ = 32+8+4+1 = 45₁₀</p></div>
+<div class="card"><div class="base" style="color:#fb923c">BASE 8</div><h3>Octal Number System</h3><p>A compact grouping of binary digits (3 bits each).</p><div class="digits">Digits: 0 1 2 3 4 5 6 7</div><p><b>Example:</b> 725₈ = 7×64 + 2×8 + 5 = 469₁₀</p></div>
+<div class="card"><div class="base" style="color:#a78bfa">BASE 16</div><h3>Hexadecimal Number System</h3><p>Widely used in computing, memory addresses and colours. Each hex digit = 4 bits.</p><div class="digits">0–9 and A B C D E F</div><p><b>Example:</b> 2AF₁₆ = 2×256 + 10×16 + 15 = 687₁₀</p></div>
+</div>
+</section>
+
+<section id="comparison" class="section">
+<h2 class="section-title">2. Quick Comparison</h2>
+<table class="table">
+<tr><th>System</th><th>Base</th><th>Allowed Digits</th><th>Example</th></tr>
+<tr><td>Decimal</td><td>10</td><td>0–9</td><td>125₁₀</td></tr>
+<tr><td>Binary</td><td>2</td><td>0, 1</td><td>1111101₂</td></tr>
+<tr><td>Octal</td><td>8</td><td>0–7</td><td>175₈</td></tr>
+<tr><td>Hexadecimal</td><td>16</td><td>0–9, A–F</td><td>7D₁₆</td></tr>
+</table>
+</section>
+
+<section id="converter" class="section">
+<h2 class="section-title">3. Interactive Number System Converter</h2>
+<div class="converter">
+<div class="controls">
+<div><label>Convert From</label>
+<select id="from"><option value="10">Decimal (Base 10)</option><option value="2">Binary (Base 2)</option><option value="8">Octal (Base 8)</option><option value="16">Hexadecimal (Base 16)</option></select></div>
+<div><label>Convert To</label>
+<select id="to"><option value="2">Binary (Base 2)</option><option value="10">Decimal (Base 10)</option><option value="8">Octal (Base 8)</option><option value="16">Hexadecimal (Base 16)</option></select></div>
+<div class="full"><label>Enter Number</label><input id="number" placeholder="Example: 125, 101101, 2AF, 12.34, 101.101, 0.625"></div>
+<div><label style="visibility:hidden">x</label><button class="convert-btn" onclick="convert()">CONVERT</button></div>
+<div><label style="visibility:hidden">x</label><button class="convert-btn" id="nextBtn" onclick="nextStep()" style="display:none;background:linear-gradient(90deg,var(--orange),var(--purple))">NEXT STEP</button></div>
+</div>
+<div class="examples"><b>Try examples:</b>
+  <button onclick="setExample('125',10,2)">125₁₀ → Binary</button>
+  <button onclick="setExample('101101',2,10)">101101₂ → Decimal</button>
+  <button onclick="setExample('725',8,10)">725₈ → Decimal</button>
+  <button onclick="setExample('2AF',16,10)">2AF₁₆ → Decimal</button>
+  <button onclick="setExample('1024',10,16)">1024₁₀ → Hex</button>
+  <button onclick="setExample('65536',10,2)">65536₁₀ → Binary</button>
+  <button onclick="setExample('12.34',10,2)">12.34₁₀ → Binary</button>
+  <button onclick="setExample('101.101',2,10)">101.101₂ → Decimal</button>
+  <button onclick="setExample('4A.B',16,10)">4A.B₁₆ → Decimal</button>
+  <button onclick="setExample('0.625',10,2)">0.625₁₀ → Binary</button>
+</div>
+<div class="result-area">
+<div>
+<div class="result" id="result">Enter a number and select bases, then click <b>CONVERT</b>. The step-by-step animated conversion will appear here.</div>
+</div>
+<div class="explanation">
+<h4>📖 How it works</h4>
+<div id="explText">Select a conversion direction and enter a number. Each step is animated so you can follow the division-by-base process. The final converted value with its source and target base is shown at the bottom.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="binary" class="section">
+<h2 class="section-title">4. Binary Place Value Visualizer</h2>
+<div class="card">
+<p>Enter any decimal value (including 1024, 65536, etc.). The position values (powers of 2) are computed dynamically for the entered value and shown below.</p>
+<div class="pv-controls">
+<div><label>Decimal Number</label><input type="number" id="visualNum" min="0" step="1" value="45" oninput="visualizeBinary()"></div>
+<div style="display:none"><label>Bits Displayed</label><input type="number" id="bitCount" min="1" max="32" value="8" oninput="visualizeBinary()"></div>
+</div>
+<p style="color:var(--muted);font-size:.85rem;margin:8px 0 4px">Position values (place values) for the entered decimal number:</p>
+<div class="binary-chart">
+<div class="chart-row" id="powers"></div>
+<div class="chart-row" id="bits"></div>
+</div>
+<div class="binary-chart" style="margin-top:10px">
+<div class="chart-row" id="placeValues"></div>
+</div>
+<p class="answer" id="visualAnswer"></p>
+</div>
+</section>
+</main>
+<footer>Interactive Learning Page • Encoding & Number Systems • Computer Science</footer>
+
+<script>
+const names={2:'Binary',8:'Octal',10:'Decimal',16:'Hexadecimal'};
+const sub={2:'₂',8:'₈',10:'₁₀',16:'₁₆'};
+const digitChars='0123456789ABCDEF';
+
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function validNum(s,b){
+  if(s.includes('.')){let p=s.split('.');if(p.length>2)return false;let i=p[0]||'',fr=p[1]||'';let iv=i===''||i.split('').every(c=>{let x=digitChars.indexOf(c.toUpperCase());return x>=0&&x<b});let fv=fr===''||fr.split('').every(c=>{let x=digitChars.indexOf(c.toUpperCase());return x>=0&&x<b});return iv&&fv&&(i!==''||fr!=='')}
+  return s.split('').every(c=>{let x=digitChars.indexOf(c.toUpperCase());return x>=0&&x<b})
+}
+function digitOf(v){return digitChars[v]}
+
+// Parse a full number string (with optional fraction) in a given base into a JS float
+function parseFull(s,b){
+  let intV=0,fracV=0;
+  if(s.includes('.')){let p=s.split('.');let i=p[0]||'',fr=p[1]||'';if(i)intV=parseInt(i,b);if(fr){for(let k=0;k<fr.length;k++){intV+=digitChars.indexOf(fr[k].toUpperCase())*Math.pow(b,-(k+1))}}}else{intV=parseInt(s,b)}
+  return intV
+}
+
+function decimalToBase(decimal,t){
+  let intPart=Math.floor(decimal);let frac=decimal-intPart;
+  let intStr=intPart.toString(t);
+  let fracStr='';
+  let seen=[];
+  let iters=0;
+  while(frac>1e-12&&iters<10){
+    let isRepeat=false;for(let s of seen){if(Math.abs(s-frac)<1e-10){isRepeat=true;break}}
+    if(isRepeat)break;
+    seen.push(frac);
+    frac*=t;let d=Math.floor(frac);fracStr+=digitOf(d);frac-=d;iters++
+  }
+  if(fracStr.length>3) fracStr=fracStr.slice(0,3);
+  return fracStr?intStr+'.'+fracStr:intStr
+}
+
+function floatFixed(x){if(Math.abs(x)<1e-12)return'0';let s=x.toFixed(3);return s.replace(/\.?0+$/,'')}
+
+function convert(){
+  let raw=document.getElementById('number').value.trim().toUpperCase();
+  let f=+document.getElementById('from').value,t=+document.getElementById('to').value;
+  let r=document.getElementById('result'),ex=document.getElementById('explText');
+  let nextBtn=document.getElementById('nextBtn');
+  if(!raw){r.innerHTML='<span class="highlight">Please enter a number.</span>';return}
+  if(!validNum(raw,f)){r.innerHTML='<span class="highlight">Invalid digits for '+names[f]+' system (Base '+f+').</span>';return}
+
+  let hasFrac=raw.includes('.');
+  let parts=hasFrac?raw.split('.'):[raw,''];
+  let intStr=parts[0]||'', fracStr=parts[1]||'';
+  let decimal=parseFull(raw,f);
+  let answer=decimalToBase(decimal,t);
+
+  // Build step list {html, exp}
+  let steps=[];
+  steps.push({html:'<div class="answer">'+raw+sub[f]+'  =  '+answer+sub[t]+'</div>',exp:''});
+
+  function add(content,exp){steps.push({html:content,exp:exp||''})}
+
+  if(f===t){
+    add('<div class="answer" style="color:var(--accent)">Same base - no conversion needed</div>');
+    add('<div class="step-row"><span class="op">Same base</span><span class="val">: &nbsp;No conversion needed</span></div>','<b>Same system:</b> Source and target are identical, so the value is unchanged. '+raw+sub[f]+' = '+answer+sub[t]+'.');
+  }else if(t===10){
+    add('<div class="answer" style="color:var(--accent)">Method: Positional Value ('+names[f]+' → '+names[t]+')</div>');
+    if(intStr){
+      add('<div class="step-row" style="color:var(--muted)"><b>Integer part:</b></div>');
+      let arr=intStr.split('').reverse();
+      arr.forEach((c,i)=>{let v=digitChars.indexOf(c);let contrib=v*Math.pow(f,i);add('<div class="step-row"><span class="op">'+c+'</span> × '+f+'<sup>'+i+'</sup> &nbsp;= &nbsp; '+v+' × '+Math.pow(f,i)+' &nbsp;= &nbsp; <span class="val">'+contrib+'</span></div>')});
+    }
+    if(fracStr){
+      add('<div class="step-row" style="color:var(--muted)"><b>Fractional part:</b></div>');
+      let arr=fracStr.split('');
+      arr.forEach((c,i)=>{let v=digitChars.indexOf(c);let contrib=v*Math.pow(f,-(i+1));add('<div class="step-row"><span class="op">'+c+'</span> × '+f+'<sup>'+'-'+(i+1)+'</sup> &nbsp;= &nbsp; '+v+' × '+Math.pow(f,-(i+1))+' &nbsp;= &nbsp; <span class="val">'+contrib+'</span></div>')});
+    }
+    add('<div class="step-row"><span class="op">Sum all positional contributions</span><span class="eq">➜</span> <span class="val">'+decimal+'</span> <span class="eq">=</span> '+decimal+sub[10]+'</div>');
+    ex.innerHTML='<b>Positional value method:</b> Integer digits use positive powers (base⁰, base¹, …) and fractional digits use negative powers (base⁻¹, base⁻², …). Sum all contributions for the decimal result. '+raw+sub[f]+' = '+answer+sub[t]+'.';
+  }else if(f===10){
+    add('<div class="answer" style="color:var(--accent)">Method: Repeated Division + Multiplication ('+names[f]+' → '+names[t]+')</div>');
+    let intPart=Math.floor(decimal);let frac=decimal-intPart;
+    let intAnswer=intPart.toString(t);let fracAnswer='';
+    if(intPart===0){intAnswer='0';add('<div class="step-row"><span class="op">Integer part is 0</span></div>')}else{
+      add('<div class="step-row" style="color:var(--muted)"><b>Integer part — Repeated Division by '+t+'</b></div>');
+      let x=intPart,rows=[];while(x>0){let q=Math.floor(x/t),rem=x%t;rows.push({v:x,q,r:rem});x=q}
+      rows.forEach(row=>{add('<div class="step-row"><span class="op">'+row.v+'</span> ÷ <span class="op">'+t+'</span> &nbsp;= &nbsp; <span class="val">'+row.q+'</span> &nbsp; remainder &nbsp; <span class="val">'+digitOf(row.r)+'</span></div>')});
+      add('<div class="step-row"><span class="op">Read remainders bottom-to-top</span></div>');
+      add('<div class="step-row"><span class="val">'+intPart+'</span> <span class="eq">➜</span> <span class="val">'+intAnswer+'</span></div>');
+    }
+    if(hasFrac&&frac>1e-12){
+      add('<div class="step-row" style="color:var(--muted)"><b>Fractional part — Repeated Multiplication by '+t+'</b></div>');
+      let f2=frac,fdigits='',iters=0,seen=[];
+      while(f2>1e-12&&iters<10){
+        let isRepeat=false;for(let s of seen){if(Math.abs(s-f2)<1e-10){isRepeat=true;break}}
+        if(isRepeat)break;
+        seen.push(f2);
+        let before=f2;
+        f2*=t;let d=Math.floor(f2);fdigits+=digitOf(d);
+        add('<div class="step-row"><span class="op">'+floatFixed(before)+'</span> &nbsp; × &nbsp; <span class="op">'+t+'</span> &nbsp;= &nbsp; <span class="val">'+floatFixed(f2)+'</span> &nbsp; → &nbsp; digit <span class="val">'+digitOf(d)+'</span> &nbsp; carry &nbsp; <span class="val">'+floatFixed(f2-d)+'</span></div>');
+        f2-=d;iters++
+      }
+      fracAnswer=fdigits.slice(0,3);
+      add('<div class="step-row"><span class="op">Read INTEGER PART TOP-to-BOTTOM</span></div>');
+      add('<div class="step-row"><span class="val">.'+fracAnswer+'</span> &nbsp; '+sub[t]+'</div>');
+    }
+    add('<div class="step-row"><span class="val">'+raw+sub[10]+'</span> <span class="eq">➜</span> <span class="answer">'+intAnswer+(fracAnswer?'.'+fracAnswer:'')+sub[t]+'</span></div>');
+    ex.innerHTML='<b>Repeated division & multiplication:</b> Integer part is converted by repeatedly dividing by the target base and collecting remainders (bottom-to-top). Fractional part is converted by repeatedly multiplying by the target base and collecting integer parts (top-to-bottom). '+raw+sub[f]+' = '+answer+sub[t]+'.';
+  }else{
+    add('<div class="answer" style="color:var(--accent)">Two-Step: '+names[f]+' → '+names[10]+' → '+names[t]+'</div>');
+    add('<div class="step-row"><span class="op">Step 1:</span> <span class="val">'+raw+sub[f]+' → '+names[10]+'</span></div>');
+    if(intStr){
+      let arr=intStr.split('').reverse();
+      arr.forEach((c,i)=>{let v=digitChars.indexOf(c);add('<div class="step-row">'+v+' × '+Math.pow(f,i)+' = '+v*Math.pow(f,i)+'</div>')});
+    }
+    if(fracStr){let arr=fracStr.split('');arr.forEach((c,i)=>{let v=digitChars.indexOf(c);add('<div class="step-row">'+v+' × '+f+'<sup>'+'-'+(i+1)+'</sup> '+'= '+v*Math.pow(f,-(i+1))+'</div>')})}
+    add('<div class="step-row"><span class="op">Sum</span><span class="eq">➜</span> <span class="val">'+decimal+'</span></div>');
+    add('<div class="step-row"><span class="op">Step 2:</span> <span class="val">'+decimal+sub[10]+' → '+names[t]+'</span></div>');
+    let intPart=Math.floor(decimal),frac=decimal-intPart,fd='';
+    if(intPart>0){let x=intPart;while(x>0){let q=Math.floor(x/t),rem=x%t;add('<div class="step-row"><span class="op">'+x+'</span> ÷ '+t+' = '+q+' remainder '+digitOf(rem)+'</div>');x=q}}
+    if(frac>1e-12){let f2=frac,iters=0,seen=[];while(f2>1e-12&&iters<10){let isRepeat=false;for(let s of seen){if(Math.abs(s-f2)<1e-10){isRepeat=true;break}}if(isRepeat)break;seen.push(f2);let before=f2;f2*=t;let d=Math.floor(f2);fd+=digitOf(d);add('<div class="step-row">'+floatFixed(before)+' × '+t+' = '+floatFixed(f2)+' → digit '+digitOf(d)+', carry '+floatFixed(f2-d)+'</div>');f2-=d;iters++}}
+    if(frac>1e-12){add('<div class="step-row"><span class="op">Read INTEGER PART TOP-to-BOTTOM</span></div>')}
+    if(frac>1e-12){add('<div class="step-row"><span class="val">.'+fd.slice(0,3)+'</span> &nbsp; '+sub[t]+'</div>')}
+    add('<div class="step-row"><span class="val">'+raw+sub[f]+'</span> <span class="eq">➜</span> <span class="answer">'+answer+sub[t]+'</span></div>');
+    ex.innerHTML='<b>Two-step with fractions:</b> Step 1 converts both integer and fractional parts to decimal via positional values. Step 2 converts the decimal result to the target base (division for integer, multiplication for fractional). '+raw+sub[f]+' = '+answer+sub[t]+'.';
+  }
+
+  // Store for stepping
+  window.convertSteps=steps;
+  window.convertStepIndex=0;
+  r.innerHTML='';
+  nextBtn.style.display='inline-block';
+  showStep(r, steps, 0, nextBtn, ex);
+}
+
+function showStep(r, steps, idx, nextBtn, ex){
+  let el=document.createElement('div');
+  el.innerHTML=steps[idx].html;
+  let frag=document.createDocumentFragment();
+  while(el.firstChild){let child=el.firstChild;el.removeChild(child);frag.appendChild(child)}
+  r.appendChild(frag);
+  // Animate if it has step-row children
+  let newRows=frag.querySelectorAll('.step-row');
+  newRows.forEach((row,i)=>{
+    row.style.opacity='0';row.style.transform='translateY(14px)';row.style.transition='all .4s ease '+(i*40)+'ms';
+    requestAnimationFrame(()=>setTimeout(()=>{row.style.opacity='1';row.style.transform='translateY(0)'},10));
+  });
+  window.convertStepIndex=idx;
+  // Update explanation for the latest step that has one
+  for(let j=idx;j>=0;j--){if(steps[j]&&steps[j].exp){ex.innerHTML=steps[j].exp;break}}
+  if(idx>=steps.length-1){nextBtn.textContent='RESTART'}else{nextBtn.textContent='NEXT STEP'}
+}
+
+function nextStep(){
+  let r=document.getElementById('result');
+  let nextBtn=document.getElementById('nextBtn');
+  let ex=document.getElementById('explText');
+  let steps=window.convertSteps||[],idx=window.convertStepIndex||0;
+  if(!steps.length){nextBtn.style.display='none';return}
+  // If already at the last step, restart from beginning
+  if(idx>=steps.length-1){restart();return}
+  showStep(r, steps, idx+1, nextBtn, ex);
+}
+
+function restart(){
+  let r=document.getElementById('result');
+  let nextBtn=document.getElementById('nextBtn');
+  let ex=document.getElementById('explText');
+  let steps=window.convertSteps||[];
+  window.convertStepIndex=0;
+  r.innerHTML='';
+  showStep(r, steps, 0, nextBtn, ex);
+}
+
+function setExample(n,f,t){document.getElementById('number').value=n;document.getElementById('from').value=f;document.getElementById('to').value=t;convert()}
+
+function visualizeBinary(){
+  let n=Math.max(0,parseInt(document.getElementById('visualNum').value)||0);
+  let pw=[];
+  if(n===0){pw=[1]}
+  else{let p=1;while(p<=n){pw.push(p);p*=2}}
+  pw.reverse();
+  let powersEl=document.getElementById('powers');
+  let bitsEl=document.getElementById('bits');
+  let pvEl=document.getElementById('placeValues');
+  let powersArr=[],bitsArr=[],pvArr=[];
+  pw.forEach((p,i)=>{
+    let bit=Math.floor(n/p)%2;
+    let pos=pw.length-1-i;
+    powersArr.push('<span>2<sup>'+pos+'</sup><br><b>'+p+'</b></span>');
+    bitsArr.push('<span style="background:'+(bit?'#22c5bb':'#0f3460')+'">'+bit+'</span>');
+    pvArr.push('<span style="background:#1e2f4a"><span style="color:var(--muted)">pos '+pos+'</span><br>value <b>'+p+'</b><br>'+bit+'×'+p+' = <b>'+(bit*p)+'</b></span>');
+  });
+  powersEl.innerHTML=powersArr.join('');
+  bitsEl.innerHTML=bitsArr.join('');
+  pvEl.innerHTML=pvArr.join('');
+  let selected=[];
+  pw.forEach(p=>{if(Math.floor(n/p)%2) selected.push(p.toString())});
+  let binStr=pw.map(p=>Math.floor(n/p)%2).join('');
+  document.getElementById('visualAnswer').innerHTML=
+    n+sub[10]+' = '+binStr+sub[2]+
+    '<br><span style="color:var(--muted)">Position values: '+pw.map(p=>p.toString()).reverse().join(', ')+'</span>'+
+    '<br>Sum of set position values: '+(!selected.length?'0':selected.join(' + '))+' = '+n;
+}
+
+visualizeBinary();
+</script>
+</body>
+</html>
